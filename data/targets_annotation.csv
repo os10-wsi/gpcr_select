@@ -1,0 +1,21 @@
+gene,uniprot,grafs_class,ligand_type,endogenous_ligand,length,protein_name
+ADRB3,P13945,Rhodopsin (A),Aminergic,noradrenaline/adrenaline,408,Beta-3 adrenergic receptor (Beta-3 adrenoreceptor) (Beta-3 adrenoceptor)
+ADRA2B,P18089,Rhodopsin (A),Aminergic,noradrenaline/adrenaline,450,Alpha-2B adrenergic receptor (Alpha-2 adrenergic receptor subtype C2) (Alpha-2B adrenoreceptor) (Alpha-2B adrenoceptor) (Alpha-2BAR)
+HRH1,P35367,Rhodopsin (A),Aminergic,histamine,487,Histamine H1 receptor (H1-R) (H1R) (HH1R)
+P2RY1,P47900,Rhodopsin (A),Nucleotide,ADP,373,P2Y purinoceptor 1 (P2Y1) (ADP receptor) (Purinergic receptor)
+P2RY12,Q9H244,Rhodopsin (A),Nucleotide,ADP,342,P2Y purinoceptor 12 (P2Y12) (ADP-glucose receptor) (ADPG-R) (P2T(AC)) (P2Y(AC)) (P2Y(cyc)) (P2Y12 platelet ADP receptor) (P2Y(ADP)) (SP1999)
+ADORA2A,P29274,Rhodopsin (A),Nucleotide,adenosine,412,Adenosine receptor A2a
+CXCR1,P25024,Rhodopsin (A),Chemokine,CXCL8/IL-8,350,C-X-C chemokine receptor type 1 (CXC-R1) (CXCR-1) (CDw128a) (High affinity interleukin-8 receptor A) (IL-8R A) (IL-8 receptor type 1) (CD antigen CD181)
+SSTR5,P35346,Rhodopsin (A),Peptide,somatostatin,364,Somatostatin receptor type 5 (SS-5-R) (SS5-R) (SS5R) (SST5)
+GALR1,P47211,Rhodopsin (A),Peptide,galanin,349,Galanin receptor type 1 (GAL1-R) (GALR-1)
+CCKAR,P32238,Rhodopsin (A),Peptide,cholecystokinin,428,Cholecystokinin receptor type A (CCK-A receptor) (CCK-AR) (Cholecystokinin-1 receptor) (CCK1-R)
+MLNR,O43193,Rhodopsin (A),Peptide,motilin,412,Motilin receptor (G protein-coupled receptor 38)
+KISS1R,Q969F8,Rhodopsin (A),Peptide,kisspeptin,398,KiSS-1 receptor (KiSS-1R) (G protein-coupled receptor 54) (G protein-coupled receptor OT7T175) (hOT7T175) (Hypogonadotropin-1) (Kisspeptins receptor) (Metastin receptor)
+S1PR4,O95977,Rhodopsin (A),Lipid,sphingosine 1-phosphate,384,Sphingosine 1-phosphate receptor 4 (S1P receptor 4) (S1P4) (Endothelial differentiation G protein-coupled receptor 6) (Sphingosine 1-phosphate receptor Edg-6) (S1P receptor Edg-6)
+GPR55,Q9Y2T6,Rhodopsin (A),Lipid,lysophosphatidylinositol,319,G protein-coupled receptor 55
+PTGER4,P35408,Rhodopsin (A),Lipid,prostaglandin E2,488,Prostaglandin E2 receptor EP4 subtype (PGE receptor EP4 subtype) (PGE2 receptor EP4 subtype) (Prostanoid EP4 receptor)
+GPR141,Q7Z602,Rhodopsin (A),Class A orphan,orphan,305,Probable G protein-coupled receptor 141 (G protein-coupled receptor PGR13)
+GPR173,Q9NS66,Rhodopsin (A),Class A orphan,orphan,373,Probable G protein-coupled receptor 173 (Super conserved receptor expressed in brain 3)
+GPR50,Q13585,Rhodopsin (A),Class A orphan,orphan,617,Melatonin-related receptor (G protein-coupled receptor 50) (H9) [Cleaved into: C-terminal domain]
+GPRC5D,Q9NZD1,Glutamate (C),Glutamate (C),orphan (RAIG),345,G protein-coupled receptor family C group 5 member D
+FZD10,Q9ULW2,Frizzled (F),Frizzled (F),WNT,581,Frizzled-10 (Fz-10) (hFz10) (FzE7) (CD antigen CD350)
