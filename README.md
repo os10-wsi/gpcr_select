@@ -1,109 +1,112 @@
-# Selecting 20 representative GPCRs for deep mutational scanning of abundance
+# Selecting 20 GPCRs for deep mutational scanning of abundance
 
 This repository documents and reproduces the selection of **20 G-protein-coupled
-receptors (GPCRs)** for experimental characterisation by deep mutational scanning
-(DMS) of protein abundance, and maps those 20 receptors onto a phylogenetic tree
-of the human GPCR superfamily.
+receptors (GPCRs)** for deep mutational scanning (DMS) of protein abundance, and
+maps them — together with the wider set tested for assay compatibility — onto the
+**official GPCRdb reference tree** of the human GPCR superfamily.
 
 Figures follow the clean visual style of Beltran, Jiang, Shen & Lehner,
 *"Site-saturation mutagenesis of 500 human protein domains"*, **Nature** 637,
-885–894 (2025) — the abundance-PCA (aPCA) stability-DMS study whose assay this
-panel is intended to extend to GPCRs.
+885–894 (2025) — the abundance-PCA stability-DMS study this panel extends to GPCRs.
+
+## Selection strategy (two stages)
+
+| Stage | Set | n |
+|---|---|---|
+| Human non-olfactory GPCR superfamily | GPCRdb classes A, B1, B2, C, F, T2 | 393 |
+| **Tested for experimental (Tango) assay compatibility** | candidate receptors | 59* |
+| **Selected for DMS of abundance** | final panel | 20 |
+
+Receptors were chosen on three criteria: **expression**, **experimental assay
+compatibility** (a β-arrestin recruitment / Tango screen), and **representative
+coverage** of the superfamily. The figures show the assay-compatibility and
+coverage stages directly; expression was applied upstream (see Caveats).
+
+\* 60 receptors were tested; `GPR157` is not classified in GPCRdb and so cannot be
+placed on the tree, leaving 59 shown.
+
+## Figures
+
+**Figure 1 — the selection funnel on the GPCRdb reference tree**
+All 393 human non-olfactory GPCRs in their GPCRdb classification, with the
+assay-compatibility-tested receptors (open circles) and the 20 selected for DMS
+(filled, labelled).
+
+![Figure 1](figures/fig1_gpcr_tree.png)
+
+**Figure 2 — representativeness**
+(b) the funnel 393 → 59 → 20; (c) receptors per GPCRdb family grouping at each
+stage, showing breadth is retained; (d) the 20 by ligand-type family.
+
+![Figure 2](figures/fig2_selection.png)
 
 ## The 20 selected receptors
 
 | Ligand-type family | Receptors |
 |---|---|
 | Aminergic | ADRB3, ADRA2B, HRH1 |
-| Nucleotide | P2RY1, P2RY12, ADORA2A |
+| Nucleotide | ADORA2A, P2RY1, P2RY12 |
 | Peptide | SSTR5, GALR1, CCKAR, MLNR, KISS1R |
-| Chemokine | CXCR1 |
+| Chemokine (Protein) | CXCR1 |
 | Lipid | S1PR4, GPR55, PTGER4 |
 | Class A orphan | GPR141, GPR173, GPR50 |
 | Glutamate (class C) | GPRC5D |
-| Frizzled | FZD10 |
+| Frizzled (class F) | FZD10 |
 
-Full annotation (UniProt accession, GRAFS class, endogenous ligand, length) is in
-[`data/targets_annotation.csv`](data/targets_annotation.csv).
+The 20 span five class-A ligand-type families plus class A orphans, class C and
+class F, so the panel represents the breadth of the druggable superfamily.
+Per-receptor annotation (GPCRdb class, ligand type, family, slug, UniProt) is in
+[`data/selection_tiers.csv`](data/selection_tiers.csv).
 
-## Figures
+## The reference tree
 
-**Figure 1 — the 20 receptors on the GPCR superfamily tree**
-A circular phylogeny of all 408 human non-olfactory GPCRs, coloured by GRAFS
-class, with the 20 selected receptors marked.
+The tree topology is the **GPCRdb curated classification** (Class → ligand type →
+receptor family → receptor), the field-standard reference, retrieved live from the
+GPCRdb REST API. This is an authoritative classification tree rather than a
+sequence tree inferred here, so receptor placement and grouping are exactly those
+of GPCRdb, not a result of our own alignment.
 
-![Figure 1](figures/fig1_gpcr_tree.png)
+- GPCRdb: Pándy-Szekeres et al., *Nucleic Acids Res* 51:D395–D402 (2023); https://gpcrdb.org
+- Classes shown: A (Rhodopsin), B1 (Secretin), B2 (Adhesion), C (Glutamate),
+  F (Frizzled), T2 (Taste 2). Olfactory, vomeronasal and other sensory classes are
+  excluded by convention.
 
-**Figure 2 — the panel is representative**
-(b) coverage of each GRAFS class; (c) breadth across ligand-type families;
-(d) 7TM identity of every receptor to its nearest selected receptor.
-
-![Figure 2](figures/fig2_selection.png)
-
-## Selection rationale
-
-The 20 receptors were chosen to be a **representative cross-section of the human
-GPCR superfamily** rather than a single family, so that abundance-DMS results
-generalise:
-
-- **All major druggable branches are represented.** 18 of the 20 are class A
-  (Rhodopsin-like, which is ~73% of the non-olfactory repertoire), plus one
-  class C receptor (GPRC5D) and one Frizzled (FZD10).
-- **Breadth of signalling within class A.** The class A selections span the
-  aminergic, nucleotide, peptide, chemokine and lipid ligand-type families, and
-  include three class A orphans (GPR141, GPR173, GPR50).
-- **A spread of receptor architectures.** Sequence lengths range from 305 aa
-  (GPR141) to 617 aa (GPR50), covering compact receptors and receptors with
-  large termini.
-- **Disease and pharmacological relevance** across the set (e.g. P2RY12 and
-  ADRB3 drug targets; CXCR1 in inflammation; GPRC5D a myeloma immunotherapy
-  target; KISS1R in reproduction).
-
-## How the tree is built
-
-1. **`00_fetch_uniprot.py`** — download reviewed human GPCRs (UniProtKB keyword
-   KW-0297): sequences, transmembrane annotations and family strings.
-2. **`01_build_panel.py`** — exclude olfactory receptors (OR genes) and classify
-   the remaining 408 receptors into GRAFS classes from the curated UniProt
-   "Belongs to the … family" annotation → [`data/gpcr_panel.csv`](data/gpcr_panel.csv).
-3. **`02_extract_7tm.py`** — extract the conserved seven-transmembrane (7TM)
-   bundle (TM1 → last TM helix) for every receptor, so the huge, non-homologous
-   N-terminal domains of adhesion/class C receptors do not dominate the alignment.
-4. **`03_align.py`** — multiple sequence alignment of the 7TM regions with FAMSA.
-5. **`04_tree.py`** — neighbour-joining tree on Kimura-corrected protein distances.
-6. **`05_–07_`** — figures and the target annotation table.
-
-Run everything with:
+## Reproduce
 
 ```bash
 pip install -r requirements.txt
 ./run.sh
 ```
 
+`00_fetch_gpcrdb.py` needs network access to `gpcrdb.org`; raw downloads are cached
+under `data/raw/` (git-ignored) so the rest of the pipeline is deterministic.
+
 ## Caveats
 
-- **Deep branches are indicative, not definitive.** Sequence identity between GPCR
-  classes is low, so the inter-class topology of any single-alignment GPCR tree is
-  weakly supported. The tree is used to *lay out* receptors; **class colouring comes
-  from the curated UniProt/GRAFS classification**, not from the tree. Deep branches
-  that are not class-homogeneous are drawn in grey.
-- The repertoire is the **reviewed (Swiss-Prot) human non-olfactory** set (408
-  receptors); olfactory receptors are excluded by convention.
-- Ligand-type families for the 20 targets follow IUPHAR/GPCRdb conventions and are
-  curated in `scripts/style.py`.
-- Figure colours are defined once in `scripts/style.py` and can be swapped for exact
-  journal colours.
+- **Expression data is not plotted.** Expression was a selection criterion but the
+  per-receptor values are not included here; they can be added as a Figure 2 panel
+  if provided.
+- **FZD10** is in the final 20 but not in the supplied Tango-tested list (the list
+  contains no class F receptor); it is shown as selected only. Confirm how its assay
+  compatibility was assessed.
+- **GPR157** was tested but is not in the GPCRdb classification, so it is listed in
+  `data/selection_tiers.csv` but not drawn on the tree.
+- The reference tree is GPCRdb's curated classification (a cladogram); it does not
+  carry sequence branch lengths.
 
 ## Data provenance
 
-All receptor data are from **UniProtKB** (reviewed/Swiss-Prot, *Homo sapiens*).
-Raw downloads are cached under `data/raw/` (regenerated by `00_fetch_uniprot.py`).
+- Tree and classification: **GPCRdb REST API** (`gpcrdb.org/services/`).
+- Tested set: `data/tango_tested.txt` (user-provided; `-Tango` suffix removed,
+  common names mapped to HGNC symbols in `scripts/02_selection_tiers.py`).
+- The 20 selected receptors and ligand annotations: `scripts/style.py`.
 
 ## Repository layout
 
 ```
-scripts/     00–07 pipeline + style.py (shared palette / rcParams)
-data/        gpcr_panel.csv, targets_annotation.csv, 7TM alignment, tree (Newick)
-figures/     fig1_gpcr_tree.(png|pdf), fig2_selection.(png|pdf)
-run.sh       reproduce everything
+scripts/   00_fetch_gpcrdb  01_build_tree  02_selection_tiers
+           03_fig_tree  04_fig_selection  style.py
+data/      gpcrdb_tree.nwk, gpcrdb_panel.csv, selection_tiers.csv, tango_tested.txt
+figures/   fig1_gpcr_tree.(png|pdf), fig2_selection.(png|pdf)
+run.sh     reproduce everything
 ```

@@ -20,7 +20,7 @@ GREY = "#3b3b3b"       # near-black for text / axes
 LIGHT = "#9aa0a6"      # light grey for de-emphasised elements
 ACCENT = "#d81e5b"     # highlight accent for the selected receptors
 
-# GRAFS classes of the human GPCR superfamily.
+# GRAFS classes of the human GPCR superfamily (GRAFS / UniProt labelling).
 CLASS_COLORS = {
     "Rhodopsin (A)": "#4878b0",   # blue
     "Secretin (B)":  "#ee854a",   # orange
@@ -32,6 +32,19 @@ CLASS_COLORS = {
 }
 CLASS_ORDER = ["Rhodopsin (A)", "Secretin (B)", "Adhesion",
                "Glutamate (C)", "Frizzled (F)", "Taste 2 (T2R)"]
+
+# GPCRdb class labelling (used for the GPCRdb reference tree). Muted palette.
+GPCRDB_CLASS_COLORS = {
+    "Class A (Rhodopsin)": "#3b6ea5",
+    "Class B1 (Secretin)": "#cf7a30",
+    "Class B2 (Adhesion)": "#3f9b78",
+    "Class C (Glutamate)": "#8a63a8",
+    "Class F (Frizzled)":  "#49a7c8",
+    "Class T2 (Taste 2)":  "#9a9a46",
+}
+GPCRDB_CLASS_ORDER = ["Class A (Rhodopsin)", "Class B1 (Secretin)",
+                      "Class B2 (Adhesion)", "Class C (Glutamate)",
+                      "Class F (Frizzled)", "Class T2 (Taste 2)"]
 
 # Finer ligand-type grouping, used for the 20 selected receptors (Fig. 2).
 LIGAND_COLORS = {

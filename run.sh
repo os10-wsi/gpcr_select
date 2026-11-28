@@ -2,12 +2,9 @@
 # Reproduce the GPCR selection analysis and figures end to end.
 set -euo pipefail
 cd "$(dirname "$0")"
-python3 scripts/00_fetch_uniprot.py   # download raw UniProt data -> data/raw/
-python3 scripts/01_build_panel.py     # classify repertoire       -> data/gpcr_panel.csv
-python3 scripts/02_extract_7tm.py     # extract 7TM regions       -> data/panel_7tm.fasta
-python3 scripts/03_align.py           # FAMSA alignment           -> data/panel_7tm_aln.fasta
-python3 scripts/04_tree.py            # neighbour-joining tree     -> data/gpcr_tree.nwk
-python3 scripts/05_fig_tree.py        # Figure 1 (circular tree)  -> figures/
-python3 scripts/06_fig_selection.py   # Figure 2 (selection)      -> figures/
-python3 scripts/07_targets_table.py   # target annotation table   -> data/targets_annotation.csv
+python3 scripts/00_fetch_gpcrdb.py     # GPCRdb classification + human receptors -> data/raw/
+python3 scripts/01_build_tree.py       # reference tree + panel  -> data/gpcrdb_tree.nwk, gpcrdb_panel.csv
+python3 scripts/02_selection_tiers.py  # tested + selected tiers -> data/selection_tiers.csv
+python3 scripts/03_fig_tree.py         # Figure 1 (GPCRdb tree)  -> figures/
+python3 scripts/04_fig_selection.py    # Figure 2 (selection)    -> figures/
 echo "Done. See figures/ and data/."
