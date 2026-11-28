@@ -19,6 +19,7 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Wedge
 
 import style as S
 
@@ -30,8 +31,19 @@ FIG = os.path.join(ROOT, "figures")
 
 GAP_DEG = 6.0
 R_LEAF = 0.80
-R_GENE = 0.815          # gene labels start here
+R_BAND0, R_BAND1 = 0.806, 0.834   # thin ligand-type band just outside the leaves
+R_GENE = 0.846                    # gene labels start here
 TAGMAP = {"&alpha;": "a", "&beta;": "b", "&gamma;": "g", "&delta;": "d"}
+
+# Ligand-type band colours (class A); other classes take their class colour.
+BAND = {
+    "Aminergic receptors": "#4e79a7", "Peptide receptors": "#f28e2b",
+    "Lipid receptors": "#59a14f", "Nucleotide receptors": "#b07aa1",
+    "Protein receptors": "#e15759", "Orphan receptors": "#bab0ac",
+    "Sensory receptors": "#d4a6c8", "Alicarboxylic acid receptors": "#edc948",
+    "Proton receptors": "#ff9da7", "Melatonin receptors": "#9c755f",
+    "Steroid receptors": "#86bcb6", "Retinal receptors": "#76b7b2",
+}
 
 
 def clean(s):
@@ -152,6 +164,31 @@ def main():
                  va="center", fontsize=fs, fontweight=fw, color="#1a1a1a", zorder=6,
                  bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.92))
 
+    step = np.deg2rad(total / (len(leaves) - 1))
+
+    def band_color(s):
+        r = panel[s]
+        if r["class"].startswith("Class A"):
+            return BAND.get(r["ligand_type"], "#cccccc")
+        return S.GPCRDB_CLASS_COLORS.get(r["class"], "#cccccc")
+
+    # thin ligand-type band just outside the leaves
+    for s in leaves:
+        a = ang[s]
+        axp.add_patch(Wedge((0, 0), R_BAND1, np.rad2deg(a - step / 2), np.rad2deg(a + step / 2),
+                            width=R_BAND1 - R_BAND0, facecolor=band_color(s),
+                            edgecolor="none", zorder=3))
+
+    # emphasise the selected lineages first (thick coloured terminal spoke)
+    for s in leaves:
+        g = panel[s]["gene"]
+        if tiers.get(g, {}).get("selected") != "1":
+            continue
+        col = S.CLASS_MARK.get(panel[s]["class"], "#1f2d7b")
+        p = node[s]["parent"]
+        x0, y0 = xy(p); x1, y1 = xy(s)
+        axp.plot([x0, x1], [y0, y1], color=col, lw=2.6, solid_capstyle="round", zorder=5)
+
     # leaf markers + gene labels
     for s in leaves:
         g = panel[s]["gene"]; cls = panel[s]["class"]
@@ -159,38 +196,62 @@ def main():
         ti = tiers.get(g, {})
         tested = ti.get("tested") == "1"
         selected = ti.get("selected") == "1"
-        if selected:
-            col = S.CLASS_MARK.get(cls, "#1f2d7b")
-            axp.plot([x], [y], marker="o", ms=5.6, mfc=col, mec="white", mew=0.6, zorder=7)
-        elif tested:
-            axp.plot([x], [y], marker="o", ms=4.2, mfc="white", mec="#222", mew=0.9, zorder=6)
-        else:
-            axp.plot([x], [y], marker="o", ms=2.6, mfc="white", mec="#9a9a9a", mew=0.6, zorder=5)
         deg = np.rad2deg(a) % 360
         rot, ha = deg, "left"
         if 90 < deg < 270:
             rot, ha = deg + 180, "right"
         gx, gy = R_GENE * np.cos(a), R_GENE * np.sin(a)
+
         if selected:
-            axp.text(gx, gy, g, rotation=rot, rotation_mode="anchor", ha=ha, va="center",
-                     fontsize=5.6, fontweight="bold",
-                     color=S.CLASS_MARK.get(cls, "#1f2d7b"), zorder=7)
+            col = S.CLASS_MARK.get(cls, "#1f2d7b")
+            # soft halo + bold filled marker
+            axp.plot([x], [y], marker="o", ms=15, mfc=col, mec="none", alpha=0.22, zorder=6)
+            axp.plot([x], [y], marker="o", ms=8.5, mfc=col, mec="white", mew=1.1, zorder=9)
+            # coloured leader from band to label
+            lx0, ly0 = R_BAND1 * np.cos(a), R_BAND1 * np.sin(a)
+            axp.plot([lx0, gx], [ly0, gy], color=col, lw=1.0, zorder=8)
+            axp.text(gx + 0.004 * np.cos(a), gy + 0.004 * np.sin(a), g, rotation=rot,
+                     rotation_mode="anchor", ha=ha, va="center", fontsize=7.6,
+                     fontweight="bold", color="white", zorder=10,
+                     bbox=dict(boxstyle="round,pad=0.25", fc=col, ec="none", alpha=0.95))
         else:
+            if tested:
+                axp.plot([x], [y], marker="o", ms=4.2, mfc="white", mec="#222", mew=0.9, zorder=7)
+            else:
+                axp.plot([x], [y], marker="o", ms=2.6, mfc="white", mec="#9a9a9a", mew=0.6, zorder=5)
             axp.text(gx, gy, g, rotation=rot, rotation_mode="anchor", ha=ha, va="center",
                      fontsize=4.3, color="#333", zorder=4)
 
-    # legend
+    # --- legends ----------------------------------------------------------
     present = [c for c in S.GPCRDB_CLASS_ORDER
                if any(panel[s]["class"] == c and tiers.get(panel[s]["gene"], {}).get("selected") == "1"
                       for s in leaves)]
-    handles = [Line2D([0], [0], marker="o", ls="", ms=7, mfc=S.CLASS_MARK[c], mec="white",
-                      mew=0.6, label=f"Selected for DMS — {c.split(' (')[0]}") for c in present]
+    handles = [Line2D([0], [0], marker="o", ls="", ms=9, mfc=S.CLASS_MARK[c], mec="white",
+                      mew=0.8, label=f"Selected for DMS — {c.split(' (')[0]}") for c in present]
     handles.append(Line2D([0], [0], marker="o", ls="", ms=6, mfc="white", mec="#222",
                           mew=1.0, label="Tested for assay compatibility (Tango)"))
     leg = axp.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 1.0),
-                     fontsize=9, handletextpad=0.6, labelspacing=0.6, borderpad=0.9,
+                     fontsize=9.5, handletextpad=0.6, labelspacing=0.6, borderpad=0.9,
                      edgecolor="#bbbbbb")
     leg.get_frame().set_linewidth(0.8)
+    axp.add_artist(leg)
+
+    # ligand-type band legend (class A) + other classes
+    lt_present = []
+    for s in leaves:
+        if panel[s]["class"].startswith("Class A"):
+            lt = panel[s]["ligand_type"]
+            if lt not in lt_present:
+                lt_present.append(lt)
+    lt_present = [lt for lt in BAND if lt in lt_present]
+    band_handles = [plt.Rectangle((0, 0), 1, 1, fc=BAND[lt], ec="none",
+                                  label=lt.replace(" receptors", "")) for lt in lt_present]
+    leg2 = axp.legend(handles=band_handles, loc="lower left", bbox_to_anchor=(0.0, 0.0),
+                      fontsize=8, handlelength=1.1, handleheight=1.1, labelspacing=0.3,
+                      borderpad=0.8, ncol=2, title="Class A ligand type (band)",
+                      edgecolor="#bbbbbb")
+    leg2.get_title().set_fontsize(8.5); leg2.get_title().set_fontweight("bold")
+    leg2.get_frame().set_linewidth(0.8)
 
     lim = 1.02
     axp.set_xlim(-lim, lim); axp.set_ylim(-lim, lim)

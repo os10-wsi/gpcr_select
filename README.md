@@ -32,7 +32,9 @@ A radial dendrogram of all 393 human non-olfactory GPCRs in the GPCRdb
 classification (class → ligand type → receptor family → receptor), styled after
 the GPCRdb / IUPHAR target-family tree. Receptors tested for assay compatibility
 (Tango) are open circles; the 20 selected for DMS are filled and labelled in their
-class colour (navy = class A, magenta = class C, crimson = class F).
+class colour (navy = class A, magenta = class C, crimson = class F), with a thick
+coloured spoke and chip label. A thin outer band colours each receptor by its
+class-A ligand type (or class, for B1/B2/C/F/T2).
 
 ![Figure 1](figures/fig1_gpcr_tree.png)
 
