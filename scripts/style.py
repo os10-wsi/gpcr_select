@@ -46,6 +46,16 @@ GPCRDB_CLASS_ORDER = ["Class A (Rhodopsin)", "Class B1 (Secretin)",
                       "Class B2 (Adhesion)", "Class C (Glutamate)",
                       "Class F (Frizzled)", "Class T2 (Taste 2)"]
 
+# Marker colours for the selected receptors, by class (reference-figure palette).
+CLASS_MARK = {
+    "Class A (Rhodopsin)": "#1f2d7b",   # navy
+    "Class B1 (Secretin)": "#1a7a3c",   # green
+    "Class B2 (Adhesion)": "#1a7a3c",   # green
+    "Class C (Glutamate)": "#9b1f9b",   # magenta
+    "Class F (Frizzled)":  "#b11231",   # crimson
+    "Class T2 (Taste 2)":  "#8a7a1a",   # olive
+}
+
 # Finer ligand-type grouping, used for the 20 selected receptors (Fig. 2).
 LIGAND_COLORS = {
     "Aminergic":      "#4878b0",

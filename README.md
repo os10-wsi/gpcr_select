@@ -28,9 +28,11 @@ placed on the tree, leaving 59 shown.
 ## Figures
 
 **Figure 1 — the selection funnel on the GPCRdb reference tree**
-All 393 human non-olfactory GPCRs in their GPCRdb classification, with the
-assay-compatibility-tested receptors (open circles) and the 20 selected for DMS
-(filled, labelled).
+A radial dendrogram of all 393 human non-olfactory GPCRs in the GPCRdb
+classification (class → ligand type → receptor family → receptor), styled after
+the GPCRdb / IUPHAR target-family tree. Receptors tested for assay compatibility
+(Tango) are open circles; the 20 selected for DMS are filled and labelled in their
+class colour (navy = class A, magenta = class C, crimson = class F).
 
 ![Figure 1](figures/fig1_gpcr_tree.png)
 
