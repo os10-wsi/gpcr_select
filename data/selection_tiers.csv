@@ -15,7 +15,7 @@ FFAR3,O14843,Class A (Rhodopsin),Lipid receptors,Free fatty acid receptors,001_0
 FPR1,P21462,Class A (Rhodopsin),Peptide receptors,Formylpeptide receptors,001_002_008_001,1,0,
 FPR2,P25090,Class A (Rhodopsin),Peptide receptors,Formylpeptide receptors,001_002_008_002,1,0,
 FPR3,P25089,Class A (Rhodopsin),Peptide receptors,Formylpeptide receptors,001_002_008_003,1,0,
-FZD10,Q9ULW2,Class F (Frizzled),Protein receptors,WNT receptors,006_001_001_010,0,1,selected but not in tested (Tango) list
+FZD10,Q9ULW2,Class F (Frizzled),Protein receptors,WNT receptors,006_001_001_010,0,1,selected but not in tested list
 GALR1,P47211,Class A (Rhodopsin),Peptide receptors,Galanin receptors,001_002_009_001,1,1,
 GPR141,Q7Z602,Class A (Rhodopsin),Orphan receptors,Orphan receptors,001_011_001_039,1,1,
 GPR151,Q8TDV0,Class A (Rhodopsin),Orphan receptors,Orphan receptors,001_011_001_045,1,0,

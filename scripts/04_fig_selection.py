@@ -5,7 +5,7 @@
 Figure 2: the two-stage selection and its representativeness.
 
   b  funnel: human non-olfactory superfamily -> tested for assay compatibility
-     (Tango) -> selected for DMS of abundance
+     -> selected for DMS of abundance
   c  breadth retained through selection: receptors per GPCRdb family grouping
      (class-A ligand types + other classes), superfamily / tested / selected
   d  the 20 selected receptors grouped by ligand-type family, with endogenous ligand
@@ -56,7 +56,7 @@ def main():
     # ---- panel b: funnel -------------------------------------------------
     axb = fig.add_subplot(gs[0, 0])
     stages = [("Human non-olfactory\nGPCR superfamily", n_super, "#c9d4e0"),
-              ("Tested for assay\ncompatibility (Tango)", n_tested, "#7fa6c9"),
+              ("Tested for assay\ncompatibility", n_tested, "#7fa6c9"),
               ("Selected for\nDMS of abundance", n_sel, "#111111")]
     ymax = n_super
     for i, (lab, val, col) in enumerate(stages):

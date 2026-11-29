@@ -8,7 +8,7 @@ drawn in the style of the GPCRdb / IUPHAR target-family tree:
 
   * node-link layout with labelled ligand-type and family nodes,
   * every receptor labelled with its gene name,
-  * receptors tested for assay compatibility (Tango) as open circles,
+  * receptors tested for assay compatibility as open circles,
   * the 20 selected for DMS of abundance as filled, class-coloured, bold labels.
 
 Outputs: figures/fig1_gpcr_tree.(png|pdf)
@@ -236,7 +236,7 @@ def main():
     handles = [Line2D([0], [0], marker="o", ls="", ms=9, mfc=S.CLASS_MARK[c], mec="white",
                       mew=0.8, label=f"Selected for DMS — {c.split(' (')[0]}") for c in present]
     handles.append(Line2D([0], [0], marker="o", ls="", ms=6, mfc="white", mec="#222",
-                          mew=1.0, label="Tested for assay compatibility (Tango)"))
+                          mew=1.0, label="Tested for assay compatibility"))
     leg = axp.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 1.0),
                      fontsize=9.5, handletextpad=0.6, labelspacing=0.6, borderpad=0.9,
                      edgecolor="#bbbbbb")

@@ -4,8 +4,8 @@
 ---------------------
 Combine the two selection stages into one table:
 
-  stage 1  receptors tested for experimental (Tango) assay compatibility
-           (data/tango_tested.txt, '-Tango' suffix already removed)
+  stage 1  receptors tested for experimental assay compatibility
+           (data/assay_tested.txt, receptor-name suffix already removed)
   stage 2  the 20 receptors taken forward to DMS library screening
            (scripts/style.py TARGETS)
 
@@ -22,13 +22,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 
-# common-name -> HGNC gene symbol for the Tango labels that are not gene symbols
+# common-name -> HGNC gene symbol for the labels that are not gene symbols
 ALIAS = {"GAL1": "GALR1", "KISSPEPTIN-R": "KISS1R", "FFA3": "FFAR3", "APJ": "APLNR"}
 
 
 def main():
     panel = {r["gene"].upper(): r for r in csv.DictReader(open(os.path.join(DATA, "gpcrdb_panel.csv")))}
-    tested_raw = [l.strip() for l in open(os.path.join(DATA, "tango_tested.txt")) if l.strip()]
+    tested_raw = [l.strip() for l in open(os.path.join(DATA, "assay_tested.txt")) if l.strip()]
     tested = {ALIAS.get(t, t).upper(): t for t in tested_raw}   # gene -> original label
     selected = {g.upper() for g in S.TARGETS}
 
@@ -40,7 +40,7 @@ def main():
         if g in tested and g not in panel:
             note.append("tested; not classified in GPCRdb")
         if g in selected and g not in tested:
-            note.append("selected but not in tested (Tango) list")
+            note.append("selected but not in tested list")
         rows.append({
             "gene": g,
             "accession": p["accession"] if p else "",
@@ -63,7 +63,7 @@ def main():
     n_sel = sum(r["selected"] for r in rows)
     n_tested_placed = sum(1 for r in rows if r["tested"] and r["slug"])
     print(f"wrote {out}")
-    print(f"tested (Tango): {n_tested}  | placeable on GPCRdb tree: {n_tested_placed}")
+    print(f"tested: {n_tested}  | placeable on GPCRdb tree: {n_tested_placed}")
     print(f"selected (DMS): {n_sel}")
     for r in rows:
         if r["note"]:

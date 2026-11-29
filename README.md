@@ -14,11 +14,11 @@ Figures follow the clean visual style of Beltran, Jiang, Shen & Lehner,
 | Stage | Set | n |
 |---|---|---|
 | Human non-olfactory GPCR superfamily | GPCRdb classes A, B1, B2, C, F, T2 | 393 |
-| **Tested for experimental (Tango) assay compatibility** | candidate receptors | 59* |
+| **Tested for experimental assay compatibility** | candidate receptors | 59* |
 | **Selected for DMS of abundance** | final panel | 20 |
 
 Receptors were chosen on three criteria: **expression**, **experimental assay
-compatibility** (a β-arrestin recruitment / Tango screen), and **representative
+compatibility**, and **representative
 coverage** of the superfamily. The figures show the assay-compatibility and
 coverage stages directly; expression was applied upstream (see Caveats).
 
@@ -31,7 +31,7 @@ placed on the tree, leaving 59 shown.
 A radial dendrogram of all 393 human non-olfactory GPCRs in the GPCRdb
 classification (class → ligand type → receptor family → receptor), styled after
 the GPCRdb / IUPHAR target-family tree. Receptors tested for assay compatibility
-(Tango) are open circles; the 20 selected for DMS are filled and labelled in their
+are open circles; the 20 selected for DMS are filled and labelled in their
 class colour (navy = class A, magenta = class C, crimson = class F), with a thick
 coloured spoke and chip label. A thin outer band colours each receptor by its
 class-A ligand type (or class, for B1/B2/C/F/T2).
@@ -90,7 +90,7 @@ under `data/raw/` (git-ignored) so the rest of the pipeline is deterministic.
 - **Expression data is not plotted.** Expression was a selection criterion but the
   per-receptor values are not included here; they can be added as a Figure 2 panel
   if provided.
-- **FZD10** is in the final 20 but not in the supplied Tango-tested list (the list
+- **FZD10** is in the final 20 but not in the supplied tested list (the list
   contains no class F receptor); it is shown as selected only. Confirm how its assay
   compatibility was assessed.
 - **GPR157** was tested but is not in the GPCRdb classification, so it is listed in
@@ -101,7 +101,7 @@ under `data/raw/` (git-ignored) so the rest of the pipeline is deterministic.
 ## Data provenance
 
 - Tree and classification: **GPCRdb REST API** (`gpcrdb.org/services/`).
-- Tested set: `data/tango_tested.txt` (user-provided; `-Tango` suffix removed,
+- Tested set: `data/assay_tested.txt` (user-provided; receptor-name suffix removed,
   common names mapped to HGNC symbols in `scripts/02_selection_tiers.py`).
 - The 20 selected receptors and ligand annotations: `scripts/style.py`.
 
@@ -110,7 +110,7 @@ under `data/raw/` (git-ignored) so the rest of the pipeline is deterministic.
 ```
 scripts/   00_fetch_gpcrdb  01_build_tree  02_selection_tiers
            03_fig_tree  04_fig_selection  style.py
-data/      gpcrdb_tree.nwk, gpcrdb_panel.csv, selection_tiers.csv, tango_tested.txt
+data/      gpcrdb_tree.nwk, gpcrdb_panel.csv, selection_tiers.csv, assay_tested.txt
 figures/   fig1_gpcr_tree.(png|pdf), fig2_selection.(png|pdf)
 run.sh     reproduce everything
 ```
