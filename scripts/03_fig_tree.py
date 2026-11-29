@@ -179,15 +179,20 @@ def main():
                             width=R_BAND1 - R_BAND0, facecolor=band_color(s),
                             edgecolor="none", zorder=3))
 
-    # emphasise the selected lineages first (thick coloured terminal spoke)
-    for s in leaves:
-        g = panel[s]["gene"]
-        if tiers.get(g, {}).get("selected") != "1":
-            continue
-        col = S.CLASS_MARK.get(panel[s]["class"], "#1f2d7b")
-        p = node[s]["parent"]
-        x0, y0 = xy(p); x1, y1 = xy(s)
-        axp.plot([x0, x1], [y0, y1], color=col, lw=2.6, solid_capstyle="round", zorder=5)
+    # callout radius for the selected receptors: aligned outer ring, nudged
+    # outward only where neighbours would collide
+    R_CALL = 0.95
+    import matplotlib.patheffects as pe
+    sel = sorted((s for s in leaves if tiers.get(panel[s]["gene"], {}).get("selected") == "1"),
+                 key=lambda s: ang[s])
+    min_sep = np.deg2rad(2.4)
+    label_r = {}
+    prev_a, prev_r = -10.0, R_CALL
+    for s in sel:
+        a = ang[s]
+        r = prev_r + 0.042 if (a - prev_a) < min_sep else R_CALL
+        label_r[s] = r
+        prev_a, prev_r = a, r
 
     # leaf markers + gene labels
     for s in leaves:
@@ -204,16 +209,18 @@ def main():
 
         if selected:
             col = S.CLASS_MARK.get(cls, "#1f2d7b")
-            # soft halo + bold filled marker
-            axp.plot([x], [y], marker="o", ms=15, mfc=col, mec="none", alpha=0.22, zorder=6)
-            axp.plot([x], [y], marker="o", ms=8.5, mfc=col, mec="white", mew=1.1, zorder=9)
-            # coloured leader from band to label
-            lx0, ly0 = R_BAND1 * np.cos(a), R_BAND1 * np.sin(a)
-            axp.plot([lx0, gx], [ly0, gy], color=col, lw=1.0, zorder=8)
-            axp.text(gx + 0.004 * np.cos(a), gy + 0.004 * np.sin(a), g, rotation=rot,
-                     rotation_mode="anchor", ha=ha, va="center", fontsize=7.6,
-                     fontweight="bold", color="white", zorder=10,
-                     bbox=dict(boxstyle="round,pad=0.25", fc=col, ec="none", alpha=0.95))
+            rr = label_r[s]
+            # simple filled marker (no halo, no box)
+            axp.plot([x], [y], marker="o", ms=6.0, mfc=col, mec="white", mew=0.9, zorder=9)
+            # long thin coloured leader from the receptor out to the aligned ring
+            lx0, ly0 = R_LEAF * np.cos(a), R_LEAF * np.sin(a)
+            lx1, ly1 = rr * np.cos(a), rr * np.sin(a)
+            axp.plot([lx0, lx1], [ly0, ly1], color=col, lw=0.9, zorder=8)
+            # bigger, regular-weight label at the ring
+            tx, ty = (rr + 0.006) * np.cos(a), (rr + 0.006) * np.sin(a)
+            t = axp.text(tx, ty, g, rotation=rot, rotation_mode="anchor", ha=ha, va="center",
+                         fontsize=9.5, color=col, zorder=10)
+            t.set_path_effects([pe.withStroke(linewidth=2.2, foreground="white")])
         else:
             if tested:
                 axp.plot([x], [y], marker="o", ms=4.2, mfc="white", mec="#222", mew=0.9, zorder=7)
@@ -253,7 +260,7 @@ def main():
     leg2.get_title().set_fontsize(8.5); leg2.get_title().set_fontweight("bold")
     leg2.get_frame().set_linewidth(0.8)
 
-    lim = 1.02
+    lim = 1.24
     axp.set_xlim(-lim, lim); axp.set_ylim(-lim, lim)
     fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
     for ext in ("png", "pdf"):
